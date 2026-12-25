@@ -1,9 +1,12 @@
 import cookieParser from "cookie-parser"
 import cors from "cors"
+import { eq } from "drizzle-orm"
 import express, { type Request, type Response } from "express"
+
+
 import { db } from "./db"
 import { usersTable } from "./db/schema/users"
-import { eq } from "drizzle-orm"
+
 
 export const app = express()
 
