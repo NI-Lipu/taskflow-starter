@@ -1,7 +1,7 @@
 import { Router } from "express"
 import { validateRequest } from "../../middleware/validateRequest"
 import * as userController from "./user.controller"
-import { createUserSchema } from "./user.validation"
+import { createUserSchema, updateUserSchema } from "./user.validation"
 
 
 export const userRouter = Router()
@@ -13,5 +13,5 @@ userRouter.post(
 )
 userRouter.get("/", userController.getAllUsers)
 userRouter.get("/:id", userController.getUserById)
-userRouter.patch("/:id", userController.updateUser)
+userRouter.patch("/:id", validateRequest(updateUserSchema), userController.updateUser)
 userRouter.delete("/:id", userController.deleteUser)

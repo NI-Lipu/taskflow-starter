@@ -21,4 +21,12 @@ export const createUserSchema = z.object({
 		),
 })
 
-export type CreateUserInputYype =z.infer<typeof createUserSchema>
+export const updateUserSchema = createUserSchema
+	.exactPartial()
+	.refine(
+		(data) => Object.keys(data).length > 0,
+		"Send at least one field to update",
+	)
+
+export type CreateUserInputYype = z.infer<typeof createUserSchema>
+export type UpdateUserInputType = z.infer<typeof updateUserSchema>
