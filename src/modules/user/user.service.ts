@@ -1,4 +1,3 @@
-import type { NewUser } from "../../db/schema/users"
 import * as userRepository from "./user.repository"
 import type { CreateUserInputYype, UpdateUserInputType } from "./user.validation";
 

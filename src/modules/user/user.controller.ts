@@ -1,17 +1,20 @@
 import type { Request, Response } from "express"
+import { sendResponse } from "../../utils/sendResponse"
 import * as userService from "./user.service"
 
 export const createUser = async (req: Request, res: Response) => {
-
 	const result = await userService.createUser(req.body)
+
 	if (!result.ok) {
-		return res.status(409).json({
+		return sendResponse(res, {
+			statusCode: 409,
 			success: false,
 			message: result.error,
 		})
 	}
 
-	return res.status(201).json({
+	return sendResponse(res, {
+		statusCode: 201,
 		success: true,
 		message: "User created successfully",
 		data: result.data,
@@ -20,7 +23,8 @@ export const createUser = async (req: Request, res: Response) => {
 
 export const getAllUsers = async (_req: Request, res: Response) => {
 	const users = await userService.getAllUsers()
-	return res.status(200).json({
+	return sendResponse(res, {
+		statusCode: 200,
 		success: true,
 		message: "Users retrived successfully.",
 		data: users,
@@ -32,13 +36,15 @@ export const getUserById = async (req: Request, res: Response) => {
 	const user = await userService.getUserById(id)
 
 	if (!user) {
-		return res.status(404).json({
+		return sendResponse(res, {
+			statusCode: 404,
 			success: false,
 			message: "User not found",
 		})
 	}
 
-	return res.status(200).json({
+	return sendResponse(res, {
+		statusCode: 200,
 		success: true,
 		message: "User retrived successfully.",
 		data: user,
@@ -50,14 +56,16 @@ export const updateUser = async (req: Request, res: Response) => {
 	const result = await userService.updateUser(id, req.body)
 	if (!result.ok) {
 		const statusCode = result.reason === "NOT_FOUND" ? 404 : 409
-		return res.status(statusCode).json({
+		return sendResponse(res, {
+			statusCode: statusCode,
 			success: false,
-			message: result.error,
+			message: result.error
 		})
 	}
 
-	return res.status(200).json({
-		succcess: true,
+	return sendResponse(res, {
+		statusCode: 200,
+		success: true,
 		message: "User updated successfully",
 		data: result.data,
 	})
@@ -66,14 +74,15 @@ export const deleteUser = async (req: Request, res: Response) => {
 	const id = Number(req.params.id)
 	const result = await userService.deleteUser(id)
 	if (!result) {
-		return res.status(404).json({
+		return sendResponse(res, {
+			statusCode: 404,
 			success: false,
-			message: "User not found",
+			message: "User not found"
 		})
 	}
-
-	return res.status(200).json({
-		succcess: true,
+	return sendResponse(res, {
+		statusCode: 200,
+		success: true,
 		message: "User deleted successfully",
 		data: result,
 	})
