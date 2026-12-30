@@ -3,6 +3,8 @@ import cors from "cors"
 import express, { type Request, type Response } from "express"
 
 import { userRouter } from "./modules/user/user.routes"
+import Request from "express"
+import Response from "express"
 
 export const app = express()
 
@@ -25,3 +27,8 @@ app.get("/", (_req: Request, res: Response) => {
 })
 
 app.use("/api/users", userRouter)
+
+//Not found route
+app.use((_req: Request, res: Response) => {
+	res.status(404).json({ message: "Route not found" })
+})
